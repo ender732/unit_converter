@@ -1,0 +1,198 @@
+UNIT CONVERTER - PROJECT STRUCTURE
+===================================
+
+unit-converter/
+│
+├── index.html                           (6.1 KB) - Main HTML entry point
+├── package.json                         (1.0 KB) - NPM configuration
+├── .gitignore                          (0.5 KB) - Git ignore rules
+│
+├── README.md                            (5.8 KB) - Project documentation
+├── QUICK_START.md                       (1.9 KB) - Quick start guide
+├── ARCHITECTURE.md                      (12.3 KB) - Technical architecture
+├── PROJECT_STRUCTURE.txt                (THIS FILE)
+│
+├── assets/                              - Application assets
+│   │
+│   ├── css/                            - Stylesheets
+│   │   └── styles.css                  (3.7 KB) - Custom CSS styles
+│   │
+│   ├── js/                             - JavaScript files
+│   │   │
+│   │   ├── app.js                      (7.9 KB) - Main application controller
+│   │   │
+│   │   ├── config/                     - Configuration
+│   │   │   └── constants.js            (3.2 KB) - All constants & config
+│   │   │
+│   │   └── modules/                    - Feature modules
+│   │       ├── converter.js            (2.8 KB) - Conversion logic
+│   │       ├── validator.js            (3.9 KB) - Input validation
+│   │       ├── ui.js                   (5.6 KB) - UI management
+│   │       └── utils.js                (5.1 KB) - Helper utilities
+│   │
+│   └── images/                         - Images/icons (empty, ready to use)
+│
+├── docs/                               - Documentation
+│   └── security.md                     (11.5 KB) - OWASP security details
+│
+└── tests/                              - Unit tests (future)
+    └── converter.test.js               (Future test file)
+
+
+FILE DESCRIPTIONS
+=================
+
+HTML:
+-----
+• index.html - Main HTML structure with semantic markup, ARIA labels,
+               and security headers (CSP, X-Frame-Options, etc.)
+
+CSS:
+----
+• assets/css/styles.css - Custom styles with CSS variables, animations,
+                          responsive design, and accessibility features
+
+JavaScript Modules:
+-------------------
+• assets/js/app.js - Main application controller (ConverterApp class)
+    - Initializes the application
+    - Manages event listeners
+    - Coordinates between modules
+
+• assets/js/config/constants.js - Configuration constants
+    - Conversion factors
+    - Validation limits
+    - Error messages
+    - UI configuration
+    - All frozen with Object.freeze()
+
+• assets/js/modules/converter.js - Conversion logic
+    - Pure functions for unit conversion
+    - kilometersToMiles()
+    - milesToKilometers()
+    - convert() main function
+
+• assets/js/modules/validator.js - Input validation & security
+    - validateNumericInput()
+    - validateConversionType()
+    - sanitizeText()
+    - OWASP-compliant validation
+
+• assets/js/modules/ui.js - UI management
+    - safeSetText() - XSS-safe text updates
+    - updateOutput() - Display results
+    - displayError() - Show error messages
+    - handleCopyToClipboard()
+
+• assets/js/modules/utils.js - Helper utilities
+    - formatNumber()
+    - debounce()
+    - copyToClipboard()
+    - DOM helpers
+
+Documentation:
+--------------
+• README.md - Full project documentation with features, usage, and setup
+• QUICK_START.md - 2-minute quick start guide
+• ARCHITECTURE.md - Technical architecture and design patterns
+• docs/security.md - OWASP Top 10 security documentation
+
+Configuration:
+--------------
+• package.json - NPM configuration with scripts
+• .gitignore - Git ignore rules for node_modules, build files, etc.
+
+
+HOW TO USE
+==========
+
+1. Open in VSCode:
+   - All files are now visible in the VSCode Explorer
+   - Click on any file to view its contents
+
+2. Navigate the structure:
+   📁 Click folders to expand/collapse
+   📄 Click files to view code
+
+3. Key files to explore:
+   ✓ index.html - See the clean HTML structure
+   ✓ assets/js/app.js - See the main application logic
+   ✓ assets/js/modules/* - See each module's implementation
+   ✓ assets/css/styles.css - See the styling
+
+4. Run the application:
+   $ cd ~/unit-converter
+   $ python3 -m http.server 8000
+
+   Then open: http://localhost:8000
+
+
+MODULE DEPENDENCIES
+===================
+
+app.js depends on:
+  ├── ui.js
+  ├── converter.js
+  ├── validator.js
+  ├── utils.js
+  └── constants.js
+
+ui.js depends on:
+  ├── utils.js
+  ├── validator.js
+  └── constants.js
+
+converter.js depends on:
+  ├── validator.js
+  └── constants.js
+
+validator.js depends on:
+  └── constants.js
+
+utils.js depends on:
+  └── constants.js
+
+constants.js:
+  └── (no dependencies - base layer)
+
+
+TOTAL PROJECT SIZE
+==================
+
+Code Files:       ~30 KB
+Documentation:    ~32 KB
+Total:            ~62 KB (uncompressed)
+
+Gzipped estimate: ~18 KB
+
+Number of files:  12 code/doc files
+Lines of code:    ~800 lines (excluding docs)
+
+
+ALL FILES ARE NOW IN YOUR VSCODE EXPLORER!
+===========================================
+
+Look at the left sidebar in VSCode - you should see:
+
+📁 unit-converter
+  📄 index.html
+  📄 package.json
+  📄 README.md
+  📄 QUICK_START.md
+  📄 ARCHITECTURE.md
+  📁 assets
+    📁 css
+      📄 styles.css
+    📁 js
+      📄 app.js
+      📁 config
+        📄 constants.js
+      📁 modules
+        📄 converter.js
+        📄 validator.js
+        📄 ui.js
+        📄 utils.js
+  📁 docs
+    📄 security.md
+
+Click on any file to view its contents!

@@ -1,0 +1,36 @@
+{
+  "name": "unit-converter",
+  "version": "1.0.0",
+  "description": "A secure, OWASP-compliant distance unit converter (Kilometers ↔ Miles)",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000",
+    "test": "echo \"No tests configured yet\" && exit 0",
+    "lint": "echo \"No linter configured yet\" && exit 0",
+    "build": "echo \"No build process configured yet\" && exit 0"
+  },
+  "keywords": [
+    "unit-converter",
+    "distance-converter",
+    "kilometers",
+    "miles",
+    "conversion",
+    "OWASP",
+    "security",
+    "vanilla-js"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/unit-converter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/unit-converter/issues"
+  },
+  "homepage": "https://github.com/yourusername/unit-converter#readme",
+  "devDependencies": {},
+  "dependencies": {}
+}
